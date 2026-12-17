@@ -8,32 +8,29 @@ import 'package:get/get_navigation/src/routes/route_middleware.dart';
 import '../../controllers/loginController/childlogin.dart';
 import '../../data/apihelper.dart';
 import '../../views/contrat/contrabody.dart';
-import '../../views/disponibilite/dispovue.dart';
 import '../../views/profil/profilevue.dart';
 
 class AuthMiddleware extends GetMiddleware {
-  @override
   String token = '';
   Future<String> retrieveToken() async {
     final user = await AuthApi.getLocalUserData();
     if (user != null) {
       token = user.token!;
-
     } else {
       token = '';
     }
     return token;
   }
+
   RouteSettings? redirect(String? route) {
-
-    final token = retrieveToken();
-    if (token == null) {
-
+    retrieveToken();
+    if (token.isEmpty) {
       return RouteSettings(name: RouteHelper.getSignInRoute(''));
     }
     return null; // Pas de redirection si le token existe
   }
 }
+
 class RouteHelper {
   static const String initial = '/';
   static const String splash = '/splash';
@@ -55,13 +52,11 @@ class RouteHelper {
   static String getContratRoute() => '$contrat';
   static String getDocumentRoute() => '$document';
   static List<GetPage> routes = [
-
     GetPage(name: signIn, page: () => SignInScreen()),
-    GetPage(name: initial, page: () => MyBottomNav()),
+    GetPage(name: initial, page: () => const MyBottomNav()),
     GetPage(name: profile, page: () => ProfileVue()),
     GetPage(name: fichesPaie, page: () => FicheVue()),
     GetPage(name: contrat, page: () => ContratVue()),
     GetPage(name: document, page: () => DocumentShild()),
-
   ];
 }

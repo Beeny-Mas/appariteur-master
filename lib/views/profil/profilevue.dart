@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../controllers/profile/child.dart';
 import '../notif/notifScreen.dart';
+import '../widgets/addonglobal/app_drawer.dart';
 import '../widgets/addonglobal/topbar.dart';
 
 class ProfileVue extends StatelessWidget {
@@ -11,15 +12,16 @@ class ProfileVue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const AppDrawer(selectedRoute: 'profil'),
       appBar: TopBarS(
-        showBackButton: false,
+        showBackButton: true,
         onNotificationPressed: () {
           Navigator.push(
               context, MaterialPageRoute(builder: (context) => NotifScreen()));
         },
         PageName: "Profil", // Pass the page name here
       ),
-      backgroundColor: Colors.blueAccent,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: ProfileChild(),
     );
   }

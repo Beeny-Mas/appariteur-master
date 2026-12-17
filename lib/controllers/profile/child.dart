@@ -1,27 +1,34 @@
 import 'package:appariteur/controllers/loginController/childlogin.dart';
-import 'package:appariteur/controllers/profile/profileimg.dart';
+import 'package:appariteur/controllers/profile/profile_photo_avatar.dart';
 import 'package:appariteur/controllers/profile/profilpage.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/apihelper.dart';
+import '../../views/carte/cartevue.dart';
 import '../../views/contrat/contrabody.dart';
+import '../../views/dashboard/dashboard_view.dart';
+import '../../views/disponibilite/dispovue.dart';
 import '../../views/document/documentbody.dart';
 import '../../views/fiche paie/fichevue.dart';
+import '../../views/mission/missionvue.dart';
+import '../../views/planning/planingvue.dart';
+import '../../views/profil/profile_menu_placeholder.dart';
+import '../../views/pv/pv_page.dart';
 import 'firscontaint.dart';
+import '../../util/responsive.dart';
 
 class ProfileChild extends StatelessWidget {
   const ProfileChild({Key? key});
 
   @override
   Widget build(BuildContext context) {
-    double _w = MediaQuery.of(context).size.width;
+    double _w = refWidth(context);
     return SingleChildScrollView(
       padding:  EdgeInsets.symmetric(vertical: _w / 40),
       child: Column(
         children: [
           Align(
             alignment: Alignment.center,
-            child: const ProfileImg(),
+            child: const ProfilePhotoAvatar(),
           ),
            SizedBox(height: _w /20),
           FirsContentPro(
@@ -31,69 +38,28 @@ class ProfileChild extends StatelessWidget {
               Navigator.push(context, SlideTransition1(const ProfilePage())),
             },
           ),
-        /*  FirsContentPro(
-            text: "Notifications",
-            icon: "assets/icons/Bell.svg",
-            press: () => {
-              Navigator.push(
-                context,
-                SlideTransition1(NotifScreen()),
-              ),
-            },
-          ),*/
+
+
+
           FirsContentPro(
-            text: "Contrats",
-            icon: "assets/icons/task.svg",
+            text: "Nous contacter",
+            iconData: Icons.support_agent_outlined,
             press: () => {
               Navigator.push(
                 context,
-                SlideTransition1(ContratVue()),
+                SlideTransition1(
+                  const ProfileMenuPlaceholder(
+                    title: "Nous contacter",
+                    description: "A venir.",
+                    icon: Icons.support_agent_outlined,
+                  ),
+                ),
               ),
             },
           ),
-          FirsContentPro(
-            text: "Fiches de Paie",
-            icon: "assets/icons/task.svg",
-            press: () => {
-              Navigator.push(
-                context,
-                SlideTransition1(FicheVue()),
-              ),
-            },
-          ),
-          FirsContentPro(
-            text: "Documents",
-            icon: "assets/icons/doc.svg",
-            press: () => {
-              Navigator.push(
-                context,
-                SlideTransition1(const DocumentShild()),
-              ),
-            },
-          ),
-         /* FirsContentPro(
-            text: "Paramètres",
-            icon: "assets/icons/Settings.svg",
-            press: () => {
-              Navigator.push(
-                context,
-                SlideTransition1(Parrametre()),
-              ),
-            },
-          ),
-          FirsContentPro(
-            text: "Aide",
-            icon: "assets/icons/Question mark.svg",
-            press: () => {
-              Navigator.push(
-                context,
-                SlideTransition1(AideBody()),
-              ),
-            },
-          ),*/
           FirsContentPro(
             text: "Déconnexion",
-            icon: "assets/icons/Log out.svg",
+            iconData: Icons.logout,
             press: () async {
               await AuthApi.logout();
               Navigator.push(

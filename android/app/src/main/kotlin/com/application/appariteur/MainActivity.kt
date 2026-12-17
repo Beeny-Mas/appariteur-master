@@ -1,4 +1,4 @@
-package com.h24consulting.appariteur
+package com.appariteur.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -6,8 +6,12 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../data/apihelper.dart';
 import '../../models/userdoc.dart';
+import '../../util/responsive.dart';
 
 class DocumentUploadPage extends StatefulWidget {
+  final int? docId;
+  const DocumentUploadPage({Key? key, this.docId}) : super(key: key);
+
   @override
   _DocumentUploadPageState createState() => _DocumentUploadPageState();
 }
@@ -29,9 +33,14 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
     5: 'Contrat',
     15: 'Autre'
   };
-  List<UserDoc> userDocs = [];
+  @override
+  void initState() {
+    super.initState();
+    _selectedDocType = widget.docId;
+  }
+
   Future<void> _pickFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
+    FilePickerResult? result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'docx'],
     );
@@ -44,14 +53,6 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
         if (file.extension == 'pdf') {
           _pdfPath = file.path;
         }
-      });
-    }
-  }
-  Future<void> ShowUserDoc() async {
-    final userDoc = await AuthApi.getUserDocuments();
-    if (userDoc != null) {
-      setState(() {
-        userDocs = userDoc.toList();
       });
     }
   }
@@ -114,7 +115,7 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
 
   @override
   Widget build(BuildContext context) {
-    double _w = MediaQuery.of(context).size.width;
+    double _w = refWidth(context);
 
     return Scaffold(
       appBar: AppBar(

@@ -5,9 +5,11 @@
 *.swp
 .DS_Store
 .atom/
+.build/
 .buildlog/
 .history
 .svn/
+.swiftpm/
 migrate_working_dir/
 
 # IntelliJ related
@@ -27,6 +29,7 @@ migrate_working_dir/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
 /build/
@@ -41,3 +44,22 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android related
+android/local.properties
+android/key.properties
+android/gradlew
+android/gradlew.bat
+android/.gradle/
+android/captures/
+android/gradle.properties
+
+# iOS related
+ios/Podfile.lock
+ios/Pods/
+ios/Runner.xcworkspace/xcshareddata/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class

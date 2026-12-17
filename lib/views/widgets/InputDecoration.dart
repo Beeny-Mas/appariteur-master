@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import 'package:nb_utils/nb_utils.dart';
+import '../../util/app_theme.dart';
 InputDecoration coInputDecoration(
     {IconData? prefixIcon,
       required BuildContext context,
@@ -19,12 +19,12 @@ InputDecoration coInputDecoration(
         BorderSide(color: borderColor ?? Theme.of(context).primaryColor)),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(16)),
-      borderSide: BorderSide(color: Colors.grey.withOpacity(0.2)),
+      borderSide: BorderSide(color: Colors.grey.withValues(alpha: 0.2)),
     ),
-    fillColor: bgColor ?? Theme.of(context).primaryColor.withOpacity(0.04),
+    fillColor: bgColor ?? Theme.of(context).primaryColor.withValues(alpha: 0.04),
     hintText: hint,
     prefixIcon: prefixIcon != null
-        ? Icon(prefixIcon, color: Colors.blue)
+        ? Icon(prefixIcon, color: AppColors.primary)
         : null,
     hintStyle: secondaryTextStyle(),
     filled: true,

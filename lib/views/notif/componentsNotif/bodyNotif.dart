@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import '../../widgets/addonglobal/topbar.dart';
+import '../../../util/responsive.dart';
 
 class BodyNotif extends StatefulWidget {
   @override
@@ -13,7 +14,7 @@ class _BodyNotifState extends State<BodyNotif> {
 
   @override
   Widget build(BuildContext context) {
-    double _w = MediaQuery.of(context).size.width;
+    double _w = refWidth(context);
     int itemCount = topNavBar
         .notificationCount; // Use the getter method to get the notification count
     print(itemCount);

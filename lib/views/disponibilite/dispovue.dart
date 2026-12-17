@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../controllers/disponibilite/child.dart';
+import '../../util/app_theme.dart';
 import '../notif/notifScreen.dart';
+import '../widgets/addonglobal/app_drawer.dart';
 import '../widgets/addonglobal/topbar.dart';
-
 
 class DispoScreen extends StatelessWidget {
   static String routeName = "/dispo";
@@ -13,16 +14,17 @@ class DispoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const AppDrawer(selectedRoute: 'dispo'),
       appBar: TopBarS(
         showBackButton: false,
         onNotificationPressed: () {
           Navigator.push(
               context, MaterialPageRoute(builder: (context) => NotifScreen()));
         },
-        PageName: "Mes Disponibilités", // Pass the page name here
+        PageName: "Mes Disponibilités",
       ),
-      backgroundColor: Colors.white,
-      body:  const DisponibiliteScreen (),
+      backgroundColor: AppColors.background,
+      body: const DisponibiliteScreen(),
     );
   }
 }

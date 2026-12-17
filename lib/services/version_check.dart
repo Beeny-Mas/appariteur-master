@@ -1,4 +1,4 @@
-import 'package:package_info_plus/package_info_plus.dart';
+/*import 'package:package_info_plus/package_info_plus.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:io' show Platform;
 
 class VersionCheck {
-  static const String PLAYSTORE_URL = 'https://play.google.com/store/apps/details?id=com.h24consult.appariteur';
+  static const String PLAYSTORE_URL = 'https://play.google.com/store/apps/details?id=com.appariteur.app';
   static const String APPSTORE_URL = 'https://apps.apple.com/fr/app/appariteur/id6621275868';
 
   static Future<void> checkVersion(BuildContext context) async {
@@ -15,7 +15,7 @@ class VersionCheck {
       final currentVersion = packageInfo.version;
 
       final platform = Platform.isIOS ? 'ios' : 'android';
-      final response = await http.get(
+      final response = await ApiHttp.get(
         Uri.parse('https://appariteur.com/api/versions.php?platform=$platform'),
       );
 
@@ -95,4 +95,4 @@ class VersionCheck {
       ),
     );
   }
-}
+} */

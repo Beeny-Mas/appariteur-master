@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+3
+version: 1.1.3+9
 
 environment:
   sdk: '>=3.2.3 <4.0.0'
@@ -34,7 +34,7 @@ dependencies:
   curved_navigation_bar: ^1.0.3
   animations: ^2.0.8
   flutter_staggered_animations: ^1.1.1
-  intl: ^0.19.0
+  intl: ^0.20.2
   pdf: ^3.11.1
   printing: ^5.13.4
   shared_preferences: ^2.3.1
@@ -49,28 +49,28 @@ dependencies:
   path: ^1.8.3
   http: ^1.1.0
   image_picker: ^1.0.4
-  permission_handler: ^11.0.1
+  permission_handler: ^12.0.1
   table_calendar: ^3.0.9
   calendar_view: ^1.3.0
   url_launcher: ^6.2.3
   flutter_pdfview: ^1.3.2
   flutter_cached_pdfview: ^0.4.2
-  syncfusion_flutter_calendar: ^26.1.35
-  syncfusion_flutter_pdfviewer: ^26.1.35
+  syncfusion_flutter_calendar: ^31.1.18
+  syncfusion_flutter_pdfviewer: ^31.1.18
   rounded_loading_button: ^2.1.0
   google_fonts: ^6.1.0
   flutter_file_downloader: ^2.0.0
   flutter_downloader: ^1.11.6
   nb_utils: ^7.0.3
   cached_network_image: ^3.4.1
-  flutter_launcher_icons: ^0.13.1
   change_app_package_name: ^1.2.0
-  flutter_local_notifications: ^18.0.1
+  flutter_local_notifications: ^19.4.1
   open_file: ^3.5.9
-  firebase_core: ^3.3.0
+  firebase_core: ^3.8.1
+  firebase_messaging: ^15.1.5
 
   # path
-  file_picker: ^8.0.6
+  file_picker: ^11.0.2
   path_provider: ^2.1.1
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -79,7 +79,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
 
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -95,7 +95,8 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
-
+  config:
+    enable-swift-package-manager: false
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -104,10 +105,11 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/fonts/
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/logo.png"
+  image_path: "assets/images/logo_refonte.png"
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
 

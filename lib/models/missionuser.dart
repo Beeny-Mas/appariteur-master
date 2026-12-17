@@ -45,6 +45,7 @@ class Mission {
   String heureDebut;
   String heureFin;
   String lieu;
+  int? ligneCmdId;
 
   Mission({
     required this.date,
@@ -55,7 +56,8 @@ class Mission {
     this.dureeEffective,
     required this.heureDebut,
     required this.heureFin,
-    required this.lieu
+    required this.lieu,
+    this.ligneCmdId,
   });
 
   factory Mission.fromJson(Map<String, dynamic> json) {
@@ -68,7 +70,8 @@ class Mission {
       dureeEffective: json['duree_effective'],
       heureDebut: json['heure_debut'],
       heureFin: json['heure_fin'],
-      lieu:json['lieu']
+      lieu:json['lieu'],
+      ligneCmdId: json['ligne_cmd_id'],
     );
   }
 }

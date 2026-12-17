@@ -1,31 +1,21 @@
-// This is a basic Flutter widget test.
+// Smoke test de l'ecran de connexion.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// (Remplace le test compteur genere par `flutter create`, qui ne correspondait
+// a aucun ecran de l'application et echouait donc systematiquement.)
 
 import 'package:appariteur/controllers/loginController/childlogin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:appariteur/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(SignInScreen());
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('L\'ecran de connexion s\'affiche', (WidgetTester tester) async {
+    await tester.pumpWidget(MaterialApp(home: SignInScreen()));
+    await tester.pump(const Duration(milliseconds: 300));
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

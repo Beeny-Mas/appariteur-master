@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 
 
 
-const kPrimaryColor = Color(0xFFFF7643);
-const kPrimaryLightColor = Color(0xFFFFECDF);
+const kPrimaryColor = Color(0xFF0E2A78);
+const kPrimaryLightColor = Color(0xFFE6ECFF);
 const kPrimaryGradientColor = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [Color(0xFFFFA53E), Color(0xFFFF7643)],
+  colors: [Color(0xFF2D4DB0), Color(0xFF0E2A78)],
 );
-const kSecondaryColor = Color(0xFF979797);
-const kTextColor = Color(0xFF757575);
+const kSecondaryColor = Color(0xFFE53935);
+const kTextColor = Color(0xFF64748B);
 
 const kAnimationDuration = Duration(milliseconds: 200);
 

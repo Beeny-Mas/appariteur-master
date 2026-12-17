@@ -1,5 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../util/app_theme.dart';
+import 'bottombar.dart'; // Add import for MyBottomNav
 
 class TopBarS extends StatelessWidget implements PreferredSizeWidget {
   final int _notificationCount = 0;
@@ -23,7 +26,7 @@ class TopBarS extends StatelessWidget implements PreferredSizeWidget {
     return PreferredSize(
       preferredSize: const Size.fromHeight(kToolbarHeight * 1.2),
       child: AppBar(
-        backgroundColor: Colors.blue,
+        backgroundColor: AppColors.primary,
         elevation: 2,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
@@ -40,15 +43,34 @@ class TopBarS extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
         ),
-        automaticallyImplyLeading: false, // Désactive le bouton de retour par défaut
+        automaticallyImplyLeading:
+            false, // Désactive le bouton de retour par défaut
         leading: showBackButton
             ? IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        )
-            : null,
+                icon: Icon(Platform.isIOS ? Icons.arrow_back_ios_new : Icons.arrow_back, color: Colors.white),
+                onPressed: () {
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    // Nettoie toute la pile et pose MyBottomNav comme racine
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (context) => const MyBottomNav()),
+                      (route) => false,
+                    );
+                  }
+                },
+              )
+            : Builder(
+                builder: (context) => IconButton(
+                  icon: const Icon(Icons.person_outline, color: Colors.white),
+                  onPressed: () {
+                    final scaffold = Scaffold.maybeOf(context);
+                    if (scaffold != null && scaffold.hasDrawer) {
+                      scaffold.openDrawer();
+                    }
+                  },
+                ),
+              ),
         actions: <Widget>[
           Stack(
             children: [
@@ -63,7 +85,7 @@ class TopBarS extends StatelessWidget implements PreferredSizeWidget {
                   child: Container(
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
-                      color: Colors.red,
+                      color: AppColors.secondary,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     constraints: const BoxConstraints(
@@ -85,12 +107,12 @@ class TopBarS extends StatelessWidget implements PreferredSizeWidget {
         ],
         bottom: tabController != null
             ? TabBar(
-          controller: tabController,
-          tabs: [
-            Tab(text: 'Missions effectuées'),
-            Tab(text: 'Missions à venir'),
-          ],
-        )
+                controller: tabController,
+                tabs: [
+                  Tab(text: 'Missions effectuées'),
+                  Tab(text: 'Missions à venir'),
+                ],
+              )
             : null,
       ),
     );

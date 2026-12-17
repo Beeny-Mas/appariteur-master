@@ -5,11 +5,14 @@ class FirsContentPro extends StatelessWidget {
   const FirsContentPro({
     Key? key,
     required this.text,
-    required this.icon,
+    this.icon,
+    this.iconData,
     this.press,
   }) : super(key: key);
 
-  final String text, icon;
+  final String text;
+  final String? icon;
+  final IconData? iconData;
   final VoidCallback? press;
 
   @override
@@ -22,19 +25,22 @@ class FirsContentPro extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          backgroundColor: const Color(0xFFF5F6F9),
+          backgroundColor: const Color(0xFFEFF2FF),
         ),
         onPressed: press,
         child: Row(
           children: [
-            SvgPicture.asset(
-              icon,
-              color: Colors.blue,
-              width: 22,
-            ),
+            if (icon != null)
+              SvgPicture.asset(
+                icon!,
+                color: const Color(0xFF0E2A78),
+                width: 22,
+              )
+            else
+              Icon(iconData ?? Icons.chevron_right, color: const Color(0xFF0E2A78), size: 22),
             const SizedBox(width: 20),
             Expanded(child: Text(text)),
-            const Icon(Icons.arrow_forward_ios),
+            const Icon(Icons.arrow_forward_ios, color: Color(0xFFE53935)),
           ],
         ),
       ),

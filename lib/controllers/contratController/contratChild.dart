@@ -12,6 +12,7 @@ import '../../main.dart';
 import '../../models/contrat.dart';
 import '../../models/fichepaie.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
+import '../../util/responsive.dart';
 
 class FichesPaieChild extends StatefulWidget {
   @override
@@ -54,7 +55,6 @@ class _FichesPaieChildState extends State<FichesPaieChild> {
   }
 
   Future<void> loadFichesPaie() async {
-    FlutterDownloader.initialize();
     final loadedFichesPaie = await AuthApi.getFichesPaie();
     setState(() {
       fichesPaie = loadedFichesPaie;
@@ -63,7 +63,7 @@ class _FichesPaieChildState extends State<FichesPaieChild> {
 
   @override
   Widget build(BuildContext context) {
-    double _w = MediaQuery.of(context).size.width;
+    double _w = refWidth(context);
 
     return Scaffold(
       body: FutureBuilder<List<FichePaie>?>(
@@ -195,7 +195,7 @@ class ListItem extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) => PDFScreen(
-                  url: 'https://appariteur.com/admins/documents/${fiche.fichier}'),
+                  url: 'https://www.appariteur.com/appa/admins/documents/${fiche.fichier}'),
             ),
           ),
           child: Padding(
@@ -224,7 +224,7 @@ class ListItem extends StatelessWidget {
                     TextButton.icon(
                       onPressed: () {
                         downloadFile(
-                            'https://appariteur.com/admins/documents/${fiche.fichier}',
+                            'https://www.appariteur.com/appa/admins/documents/${fiche.fichier}',
                             fiche.fichier,
                             context);
                       },
@@ -243,13 +243,21 @@ class ListItem extends StatelessWidget {
                             .withOpacity(0.1),
                       ),
                     ),
-                    Row(
-                      children: [
-                        Text('Voir ',
-                            style: Theme.of(context).textTheme.bodyMedium),
-                        Icon(Icons.remove_red_eye,
-                            color: Theme.of(context).primaryColor),
-                      ],
+                    TextButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => PDFScreen(
+                              url: 'https://www.appariteur.com/appa/admins/documents/${fiche.fichier}'),
+                        ),
+                      ),
+                      icon: Icon(Icons.remove_red_eye, color: Theme.of(context).primaryColor),
+                      label: Text('Voir', style: Theme.of(context).textTheme.bodyMedium),
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        backgroundColor: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                      ),
                     )
                   ],
                 )
@@ -293,7 +301,6 @@ class _ContratChildState extends State<ContratChild> {
   }
 
   Future<void> loadContrats() async {
-    FlutterDownloader.initialize();
     final loadedContrats = await AuthApi.getContrats();
     setState(() {
       contrats = loadedContrats;
@@ -302,7 +309,7 @@ class _ContratChildState extends State<ContratChild> {
 
   @override
   Widget build(BuildContext context) {
-    double _w = MediaQuery.of(context).size.width;
+    double _w = refWidth(context);
 
     return Scaffold(
       body: FutureBuilder<List<Contrat>?>(
@@ -415,7 +422,7 @@ class ListItemContrat extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) => PDFScreen(
-                  url: 'https://appariteur.com/appa/admins/documents/${contrat.nameFichier}'),
+                  url: 'https://www.appariteur.com/appa/admins/documents/${contrat.nameFichier}'),
             ),
           ),
           child: Padding(
@@ -444,7 +451,7 @@ class ListItemContrat extends StatelessWidget {
                     TextButton.icon(
                       onPressed: () {
                         downloadFile(
-                            'https://appariteur.com/appa/admins/documents/${contrat.nameFichier}',
+                            'https://www.appariteur.com/appa/admins/documents/${contrat.nameFichier}',
                             contrat.nameFichier,
                             context);
                       },
@@ -463,13 +470,21 @@ class ListItemContrat extends StatelessWidget {
                             .withOpacity(0.1),
                       ),
                     ),
-                    Row(
-                      children: [
-                        Text('Voir ',
-                            style: Theme.of(context).textTheme.bodyMedium),
-                        Icon(Icons.remove_red_eye,
-                            color: Theme.of(context).primaryColor),
-                      ],
+                    TextButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => PDFScreen(
+                              url: 'https://www.appariteur.com/appa/admins/documents/${contrat.nameFichier}'),
+                        ),
+                      ),
+                      icon: Icon(Icons.remove_red_eye, color: Theme.of(context).primaryColor),
+                      label: Text('Voir', style: Theme.of(context).textTheme.bodyMedium),
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        backgroundColor: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                      ),
                     )
                   ],
                 )
